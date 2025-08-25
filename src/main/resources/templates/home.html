@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome, <span sec:authentication="name"></span>!</h1>
+    <p>You have successfully logged in with 2FA.</p>
+</body>
+</html>

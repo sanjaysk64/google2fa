@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>2FA Verification</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+</head>
+<body>
+<div class="container">
+  <h1>Two‑Factor Verification</h1>
+  <p th:if="${error}" th:text="${error}"></p>
+  <form method="post" th:action="@{/2fa/verify}">
+    <div><label>Authenticator code <input type="text" name="code" pattern="\d{6}" placeholder="123456" required></label></div>
+    <div><button type="submit">Verify</button></div>
+  </form>
+</div>
+</body>
+</html>

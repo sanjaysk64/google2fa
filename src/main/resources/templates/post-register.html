@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Account created</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+</head>
+<body>
+<div class="container">
+  <h1>Account created</h1>
+  <p>Your account <b th:text="${username}"></b> was created and 2FA is enabled.</p>
+  <p>Scan this QR code with your authenticator app, or use the secret below.</p>
+  <img th:src="@{'/qr/' + ${username} + '?issuer=' + ${issuer}}" alt="QR">
+  <p>Secret: <code th:text="${secret}"></code></p>
+  <p><a th:href="@{/login}">Go to login</a></p>
+</div>
+</body>
+</html>
